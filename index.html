@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Annotator Tool</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      background: #f9fafb;
+      color: #111;
+      line-height: 1.6;
+    }
+    header {
+      background: #111827;
+      color: #fff;
+      padding: 48px 0 40px;
+      text-align: center;
+    }
+    header h1 { margin: 0 0 8px; font-size: 32px; font-weight: 700; }
+    header p  { margin: 0; color: #9ca3af; font-size: 16px; }
+    main {
+      max-width: 760px;
+      margin: 48px auto;
+      padding: 0 24px;
+    }
+    h2 { font-size: 20px; font-weight: 600; margin: 40px 0 12px; }
+    h3 { font-size: 16px; font-weight: 600; margin: 28px 0 8px; color: #374151; }
+    pre {
+      background: #1f2937;
+      color: #e5e7eb;
+      border-radius: 10px;
+      padding: 20px 24px;
+      overflow-x: auto;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    code { font-family: "SF Mono", "Fira Code", monospace; }
+    .badge {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1d4ed8;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 2px 10px;
+      border-radius: 20px;
+      margin-right: 6px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      margin: 16px 0;
+    }
+    th { background: #f3f4f6; text-align: left; padding: 8px 12px; }
+    td { padding: 8px 12px; border-top: 1px solid #e5e7eb; }
+    .note {
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      border-radius: 8px;
+      padding: 14px 18px;
+      font-size: 14px;
+      margin: 20px 0;
+    }
+    footer {
+      text-align: center;
+      padding: 40px 0;
+      color: #9ca3af;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Annotator Tool</h1>
+  <p>A lightweight client-feedback overlay powered by Supabase</p>
+</header>
+
+<main>
+
+  <h2>What it does</h2>
+  <p>
+    Drop two script tags into any site's <code>&lt;head&gt;</code> and instantly add
+    a password-protected annotation layer — floating feedback icon, pin-based comments,
+    threaded replies, and admin resolve/archive controls — all synced in real-time via
+    Supabase.
+  </p>
+
+  <h2>Quick Setup</h2>
+
+  <h3>1. Add the snippet to your client site's <code>&lt;head&gt;</code></h3>
+  <pre><code>&lt;script&gt;
+  window.AnnotatorConfig = {
+    sitePassword:   "your-client-password",
+    adminPassword:  "your-admin-password",
+    projectId:      "my-project",
+    supabaseUrl:    "https://xxxx.supabase.co",
+    supabaseAnonKey:"your-anon-key"
+  };
+&lt;/script&gt;
+&lt;script src="https://YOUR-NETLIFY-URL.netlify.app/annotator.js" defer&gt;&lt;/script&gt;</code></pre>
+
+  <h3>2. That's it</h3>
+  <p>
+    Visitors see a password screen. After entering the site password, a floating
+    <strong>feedback icon</strong> appears in the bottom-right corner.
+    Click it to enter Annotation Mode, click any element to pin a comment.
+  </p>
+
+  <h2>Config reference</h2>
+  <table>
+    <thead>
+      <tr><th>Key</th><th>Type</th><th>Description</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>sitePassword</code></td>  <td>string</td><td>Password shown to clients</td></tr>
+      <tr><td><code>adminPassword</code></td> <td>string</td><td>Extra password for admin features (resolve/archive)</td></tr>
+      <tr><td><code>projectId</code></td>     <td>string</td><td>Namespace for all comments — one Supabase project can serve multiple sites</td></tr>
+      <tr><td><code>supabaseUrl</code></td>   <td>string</td><td>Your Supabase project URL</td></tr>
+      <tr><td><code>supabaseAnonKey</code></td><td>string</td><td>Your Supabase anon / publishable key</td></tr>
+    </tbody>
+  </table>
+
+  <h2>localStorage keys</h2>
+  <table>
+    <thead>
+      <tr><th>Key</th><th>Value</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>annotator_auth_{projectId}</code></td> <td>"true" when site password has been entered</td></tr>
+      <tr><td><code>annotator_admin_{projectId}</code></td><td>"true" when admin session is active</td></tr>
+      <tr><td><code>annotator_name</code></td>             <td>Commenter's display name (persists across projects)</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Supabase setup</h2>
+  <p>
+    The SQL to create the <code>comments</code> and <code>replies</code> tables,
+    enable RLS, and set up real-time is in <code>supabase/schema.sql</code>.
+    Run it once in the Supabase SQL editor for each new Supabase project.
+  </p>
+
+  <div class="note">
+    <strong>Note:</strong> The schema is <em>already applied</em> to the
+    <code>lumatic</code> Supabase project. You only need to run the SQL for a
+    brand-new Supabase project.
+  </div>
+
+  <h2>Prototype scope (v0.1)</h2>
+  <p>This release covers steps 1–6 of the build spec:</p>
+  <ul>
+    <li><span class="badge">✓</span> Password screen with admin login</li>
+    <li><span class="badge">✓</span> Floating feedback icon</li>
+    <li><span class="badge">✓</span> Annotation mode layout (header, shelf, scaled site)</li>
+    <li><span class="badge">✓</span> Supabase connection &amp; data persistence</li>
+    <li><span class="badge">✓</span> Single-click comment creation with live pin</li>
+    <li><span class="badge">✓</span> Comment modal (click a pin to view)</li>
+  </ul>
+  <p>Steps 7–12 (shelf feed, replies, admin actions, drag-select, real-time, clustering) come next.</p>
+
+</main>
+
+<footer>
+  Annotator Tool &mdash; v0.1 prototype
+</footer>
+
+</body>
+</html>

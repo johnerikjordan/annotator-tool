@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lumatic — Home</title>
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- ═══════════════════════════════════════════════════════════
+       Annotator Tool Config
+       sitePassword  → share with your client so they can view the site
+       adminPassword → keep private; unlocks resolve/archive controls
+       ═══════════════════════════════════════════════════════════ -->
+  <script>
+    window.AnnotatorConfig = {
+      sitePassword:    "preview",
+      adminPassword:   "admin",
+      projectId:       "lumatic",
+      supabaseUrl:     "https://oeotddsesfkkwdxtjgpt.supabase.co",
+      supabaseAnonKey: "sb_publishable_CZlGx9S0N35WHLOC_djGqA_7DSBy8Iv"
+    };
+  </script>
+  <script src="../annotator.js" defer></script>
+</head>
+<body>
+
+  <!-- Nav -->
+  <nav>
+    <span class="nav-logo">Lumatic</span>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="#">Features</a></li>
+      <li><a href="#">Pricing</a></li>
+    </ul>
+    <a href="#" class="nav-cta">Get Started</a>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero" id="hero">
+    <div class="hero-content">
+      <span class="hero-label">Now in public beta</span>
+      <h1>Design systems<br/>that <span>actually scale</span></h1>
+      <p>
+        Lumatic helps product teams build, document, and ship
+        consistent design systems — without the usual chaos.
+      </p>
+      <a href="#" class="btn-primary">Start for free</a>
+      <a href="#" class="btn-secondary">See how it works →</a>
+    </div>
+    <div class="hero-visual">🎨</div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- Features -->
+  <section class="section" id="features">
+    <span class="section-label">Features</span>
+    <h2 class="section-title">Everything your team needs</h2>
+    <p class="section-sub">
+      From tokens to documentation, Lumatic handles every layer
+      of your design system in one place.
+    </p>
+
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🧱</div>
+        <h3>Component library</h3>
+        <p>
+          Build a single source of truth for every UI component.
+          Auto-generates Figma and code in sync.
+        </p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🎨</div>
+        <h3>Design tokens</h3>
+        <p>
+          Define color, spacing, and type scales once. Export to
+          CSS variables, Tailwind config, or Swift UI.
+        </p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📖</div>
+        <h3>Living docs</h3>
+        <p>
+          Documentation that updates automatically when your
+          components change. No more stale style guides.
+        </p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">⚡</div>
+        <h3>Instant sync</h3>
+        <p>
+          Push changes to all product surfaces simultaneously.
+          Propagate a rebrand in minutes, not months.
+        </p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔍</div>
+        <h3>Usage analytics</h3>
+        <p>
+          See exactly which components are used, where, and how
+          often. Make confident deprecation decisions.
+        </p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🤝</div>
+        <h3>Team governance</h3>
+        <p>
+          Review flows, changelog, and version history keep
+          designers and engineers aligned on every change.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- Testimonials -->
+  <div class="testimonial-strip">
+    <div class="section">
+      <span class="section-label" style="color:#60a5fa">What teams are saying</span>
+      <h2 class="section-title" style="color:#f1f5f9;margin-bottom:40px">
+        Trusted by design-forward teams
+      </h2>
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <p>
+            "We went from a 400-component Figma file nobody could find anything in,
+            to a documented, versioned system our whole company actually uses.
+            Lumatic was the turning point."
+          </p>
+          <div class="testimonial-author">
+            <div class="author-avatar">S</div>
+            <div>
+              <div class="author-name">Sarah Chen</div>
+              <div class="author-title">Design Lead, Frontier</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <p>
+            "Token management used to eat half a sprint every quarter.
+            Now it's a 20-minute job. I don't know how we shipped without this."
+          </p>
+          <div class="testimonial-author">
+            <div class="author-avatar b">M</div>
+            <div>
+              <div class="author-name">Marcus Obi</div>
+              <div class="author-title">Front-end Architect, Volta</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <p>
+            "The living docs feature is everything. Our handoff meetings
+            went from two hours to fifteen minutes because everyone shows
+            up already knowing the spec."
+          </p>
+          <div class="testimonial-author">
+            <div class="author-avatar c">A</div>
+            <div>
+              <div class="author-name">Amara Diallo</div>
+              <div class="author-title">Product Designer, Mosaic</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pricing -->
+  <section class="section" id="pricing">
+    <span class="section-label">Pricing</span>
+    <h2 class="section-title">Simple, honest pricing</h2>
+    <p class="section-sub">
+      No per-seat surprises. Pick a plan and your whole team is in.
+    </p>
+
+    <div class="pricing-grid">
+      <div class="pricing-card">
+        <div class="pricing-name">Starter</div>
+        <div class="pricing-price">$0 <span>/ mo</span></div>
+        <div class="pricing-desc">For small teams just getting started.</div>
+        <ul class="pricing-features">
+          <li>Up to 3 team members</li>
+          <li>50 components</li>
+          <li>Basic token management</li>
+          <li>Public documentation</li>
+        </ul>
+        <button class="pricing-btn">Get started free</button>
+      </div>
+
+      <div class="pricing-card featured">
+        <div class="pricing-badge">Most popular</div>
+        <div class="pricing-name">Team</div>
+        <div class="pricing-price">$49 <span>/ mo</span></div>
+        <div class="pricing-desc">For growing product teams.</div>
+        <ul class="pricing-features">
+          <li>Unlimited team members</li>
+          <li>Unlimited components</li>
+          <li>Advanced token management</li>
+          <li>Private documentation</li>
+          <li>Usage analytics</li>
+          <li>Version history</li>
+        </ul>
+        <button class="pricing-btn">Start free trial</button>
+      </div>
+
+      <div class="pricing-card">
+        <div class="pricing-name">Enterprise</div>
+        <div class="pricing-price">Custom</div>
+        <div class="pricing-desc">For large orgs with custom needs.</div>
+        <ul class="pricing-features">
+          <li>Everything in Team</li>
+          <li>SSO / SAML</li>
+          <li>Dedicated support</li>
+          <li>SLA guarantee</li>
+          <li>On-prem option</li>
+        </ul>
+        <button class="pricing-btn">Talk to sales</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA banner -->
+  <div class="cta-banner">
+    <h2>Ready to ship a better system?</h2>
+    <p>Join 2,000+ product teams already using Lumatic to build faster.</p>
+    <a href="#" class="btn-white">Get started for free</a>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <span class="footer-logo">Lumatic</span>
+    <nav class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+    </nav>
+    <span>© 2026 Lumatic, Inc.</span>
+  </footer>
+
+</body>
+</html>
