@@ -41,12 +41,6 @@
   var sortMode        = 'date';  // 'date' | 'unread'
   var realtimeChannel = null;
 
-  // Drag state
-  var dragStartX  = 0;
-  var dragStartY  = 0;
-  var isDragging  = false;
-  var mouseIsDown = false;
-  var dragRectEl  = null;
 
   // ═══════════════════════════════════════════════════════════════════════════
   // UTILITIES
@@ -346,11 +340,8 @@
     removeById('__ann-header');
     removeById('__ann-shelf');
     removeById('__ann-click-overlay');
-    if (dragRectEl) { dragRectEl.remove(); dragRectEl = null; }
 
-    window.removeEventListener('mousemove', handleMouseMove);
-    window.removeEventListener('mouseup',   handleMouseUp);
-    window.removeEventListener('resize',    onResize);
+    window.removeEventListener('resize', onResize);
 
     var savedScrollTop = siteWrapper ? siteWrapper.scrollTop : 0;
     unwrapBody();
@@ -629,7 +620,7 @@
   }
 
   // ═══════════════════════════════════════════════════════════════════════════
-  // CLICK OVERLAY + DRAG HANDLING
+  // CLICK OVERLAY
   // ═══════════════════════════════════════════════════════════════════════════
   function createClickOverlay() {
     removeById('__ann-click-overlay');
@@ -639,7 +630,7 @@
       position: 'fixed', top: '48px', left: '0', right: '280px', bottom: '0',
       zIndex: '2147483640', cursor: 'crosshair',
     });
-    ov.addEventListener('mousedown', handleMouseDown);
+    ov.addEventListener('click', handleAnnotationClick);
     ov.addEventListener('wheel', function(e) {
       if (siteWrapper) {
         siteWrapper.scrollTop += e.deltaY;
@@ -649,50 +640,6 @@
     }, { passive: false });
     document.body.appendChild(ov);
     clickOverlay = ov;
-
-    // Persistent drag rect (hidden until drag starts)
-    dragRectEl = document.createElement('div');
-    dragRectEl.id = '__ann-drag-rect';
-    css(dragRectEl, {
-      position: 'fixed', border: '2px dashed #3B82F6', background: 'rgba(59,130,246,0.07)',
-      pointerEvents: 'none', zIndex: '2147483641', display: 'none', boxSizing: 'border-box',
-    });
-    document.body.appendChild(dragRectEl);
-  }
-
-  function handleMouseDown(e) {
-    if (e.button !== 0) return;
-    mouseIsDown = true; isDragging = false;
-    dragStartX = e.clientX; dragStartY = e.clientY;
-    window.addEventListener('mousemove', handleMouseMove);
-    window.addEventListener('mouseup',   handleMouseUp);
-  }
-
-  function handleMouseMove(e) {
-    if (!mouseIsDown) return;
-    var dx = e.clientX - dragStartX, dy = e.clientY - dragStartY;
-    if (!isDragging && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) isDragging = true;
-    if (isDragging && dragRectEl) {
-      var l = Math.min(dragStartX, e.clientX), t = Math.min(dragStartY, e.clientY);
-      css(dragRectEl, {
-        display: 'block', left: l + 'px', top: t + 'px',
-        width: Math.abs(dx) + 'px', height: Math.abs(dy) + 'px',
-      });
-    }
-  }
-
-  function handleMouseUp(e) {
-    window.removeEventListener('mousemove', handleMouseMove);
-    window.removeEventListener('mouseup',   handleMouseUp);
-    if (!mouseIsDown) return;
-    mouseIsDown = false;
-    if (isDragging) {
-      isDragging = false;
-      if (dragRectEl) dragRectEl.style.display = 'none';
-      processRegion(dragStartX, dragStartY, e.clientX, e.clientY);
-    } else {
-      handleAnnotationClick(e);
-    }
   }
 
   function handleAnnotationClick(e) {
@@ -713,78 +660,13 @@
     var rect     = target.getBoundingClientRect();
     var offsetX  = rect.width  > 0 ? Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width))  : 0.5;
     var offsetY  = rect.height > 0 ? Math.max(0, Math.min(1, (e.clientY - rect.top)  / rect.height)) : 0.5;
-    showInputCard(e.clientX, e.clientY, selector, offsetX, offsetY, target, null);
-  }
-
-  // ═══════════════════════════════════════════════════════════════════════════
-  // DRAG REGION PROCESSING
-  // ═══════════════════════════════════════════════════════════════════════════
-  function processRegion(x1, y1, x2, y2) {
-    var left = Math.min(x1, x2), top = Math.min(y1, y2);
-    var right = Math.max(x1, x2), bottom = Math.max(y1, y2);
-    if (right - left < 8 || bottom - top < 8) return;
-
-    closeModal(); closeInputCard(); clearHighlight();
-
-    // Show a persistent region highlight
-    var hlEl = document.createElement('div');
-    hlEl.id = '__ann-region-hl';
-    css(hlEl, {
-      position: 'fixed', left: left + 'px', top: top + 'px',
-      width: (right - left) + 'px', height: (bottom - top) + 'px',
-      border: '2px dashed #3B82F6', background: 'rgba(59,130,246,0.05)',
-      pointerEvents: 'none', zIndex: '2147483641', boxSizing: 'border-box',
-    });
-    document.body.appendChild(hlEl);
-
-    // Collect intersecting elements
-    var regionSelectors = collectRegionSelectors(left, top, right, bottom);
-    var primarySelector = regionSelectors[0] || '';
-    var fallbackX = left / window.innerWidth;
-    var fallbackY = top  / window.innerHeight;
-
-    showInputCard(left + (right - left) / 2, top - 10, primarySelector,
-                  fallbackX, fallbackY, null,
-                  { regionSelectors: regionSelectors, fallbackX: fallbackX, fallbackY: fallbackY, hlEl: hlEl });
-  }
-
-  function collectRegionSelectors(left, top, right, bottom) {
-    var results = [], seen = new Set();
-    function walk(el) {
-      if (!el || el.nodeType !== 1) return;
-      if (el.id && el.id.startsWith('__ann-')) return;
-      var r = el.getBoundingClientRect();
-      if (r.width === 0 && r.height === 0) { Array.from(el.children).forEach(walk); return; }
-      var hits = !(r.right < left || r.left > right || r.bottom < top || r.top > bottom);
-      if (hits) {
-        var sel = getSelectorPath(el);
-        if (sel && !seen.has(sel)) { seen.add(sel); results.push(sel); }
-      }
-      Array.from(el.children).forEach(walk);
-    }
-    if (siteWrapper) Array.from(siteWrapper.children).forEach(walk);
-    return results;
-  }
-
-  function getUnionRect(selectors) {
-    if (!selectors || !selectors.length) return null;
-    var rects = [];
-    selectors.forEach(function (sel) {
-      try { var el = document.querySelector(sel); if (el) rects.push(el.getBoundingClientRect()); } catch(e) {}
-    });
-    if (!rects.length) return null;
-    return {
-      left:   Math.min.apply(null, rects.map(function(r){return r.left;})),
-      top:    Math.min.apply(null, rects.map(function(r){return r.top;})),
-      right:  Math.max.apply(null, rects.map(function(r){return r.right;})),
-      bottom: Math.max.apply(null, rects.map(function(r){return r.bottom;})),
-    };
+    showInputCard(e.clientX, e.clientY, selector, offsetX, offsetY, target);
   }
 
   // ═══════════════════════════════════════════════════════════════════════════
   // COMMENT INPUT CARD
   // ═══════════════════════════════════════════════════════════════════════════
-  function showInputCard(x, y, selector, offsetX, offsetY, targetEl, regionData) {
+  function showInputCard(x, y, selector, offsetX, offsetY, targetEl) {
     var card = document.createElement('div');
     card.id  = '__ann-input-card';
     var cardW = 264, cardH = 160, margin = 14;
@@ -870,7 +752,6 @@
         commenter_name: name, is_admin: isAdmin,
         text: text, status: 'live',
         selector_path: selector, element_offset_x: offsetX, element_offset_y: offsetY,
-        region_selectors: regionData ? regionData.regionSelectors : null,
       };
 
       sb.from('comments').insert([row]).select().single().then(function (res) {
@@ -889,7 +770,6 @@
             clusterPins();
           }
         }
-        if (regionData && regionData.hlEl) regionData.hlEl.remove();
         closeInputCard();
       });
     }
@@ -902,7 +782,6 @@
 
   function closeInputCard() {
     if (activeInputCard) { activeInputCard.remove(); activeInputCard = null; }
-    removeById('__ann-region-hl');
     clearHighlight();
   }
 
@@ -917,12 +796,6 @@
   // PINS
   // ═══════════════════════════════════════════════════════════════════════════
   function getPinPos(comment, targetEl) {
-    if (comment.region_selectors && comment.region_selectors.length) {
-      var ur = getUnionRect(comment.region_selectors);
-      if (ur) return { x: ur.left, y: ur.top };
-      return { x: comment.element_offset_x * window.innerWidth,
-               y: comment.element_offset_y * window.innerHeight };
-    }
     if (targetEl) {
       var r = targetEl.getBoundingClientRect();
       return { x: r.left + r.width * comment.element_offset_x,
@@ -992,14 +865,10 @@
             allComments.forEach(function (c) {
               if (!['live','resolved'].includes(c.status)) return;
               if (c.page_path !== window.location.pathname) return;
+              if (!c.selector_path) return;
               var el = null;
-              if (c.region_selectors && c.region_selectors.length) {
-                pinData.push({ comment: c, targetEl: null });
-                createPinEl(c, null);
-              } else if (c.selector_path) {
-                try { el = document.querySelector(c.selector_path); } catch(e) {}
-                if (el) { pinData.push({ comment: c, targetEl: el }); createPinEl(c, el); }
-              }
+              try { el = document.querySelector(c.selector_path); } catch(e) {}
+              if (el) { pinData.push({ comment: c, targetEl: el }); createPinEl(c, el); }
             });
             clusterPins();
           });
