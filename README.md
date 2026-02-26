@@ -29,7 +29,7 @@ Add this to your client site's `<head>` (before `</head>`):
     supabaseAnonKey: "your-anon-key"
   };
 </script>
-<script src="https://YOUR-NETLIFY-URL.netlify.app/annotator.js" defer></script>
+<script src="https://design-annotator.netlify.app/annotator.js" defer></script>
 ```
 
 ---
