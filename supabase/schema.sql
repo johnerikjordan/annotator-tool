@@ -1,7 +1,7 @@
 -- ============================================================
 -- Annotator Tool — Supabase Schema
 -- Run this in your Supabase SQL editor (one time setup).
--- The schema is already applied to the lumatic project;
+-- The schema is already applied to the test-site project;
 -- this file is kept for reference / re-use with new projects.
 -- ============================================================
 

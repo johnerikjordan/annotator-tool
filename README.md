@@ -39,7 +39,7 @@ Add this to your client site's `<head>` (before `</head>`):
 Run `supabase/schema.sql` once in the Supabase SQL editor for your project.
 It creates the `comments` and `replies` tables with RLS policies.
 
-> The `lumatic` project already has the schema applied — no action needed.
+> The `test-site` project already has the schema applied — no action needed.
 
 ---
 
