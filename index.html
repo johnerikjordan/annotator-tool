@@ -70,6 +70,15 @@
       color: #9ca3af;
       font-size: 13px;
     }
+    footer a { color: #6b7280; text-decoration: none; }
+    footer a:hover { color: #d1d5db; }
+    .author {
+      margin: 12px 0 0;
+      font-size: 14px;
+      color: #6b7280;
+    }
+    .author a { color: #93c5fd; text-decoration: none; }
+    .author a:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
@@ -77,6 +86,7 @@
 <header>
   <h1>Annotator Tool</h1>
   <p>A lightweight client-feedback overlay powered by Supabase</p>
+  <p class="author">A project by <a href="https://johnerikjordan.com/">John-Erik Jordan</a> &mdash; <a href="https://github.com/johnerikjordan">GitHub</a></p>
 </header>
 
 <main>
@@ -101,7 +111,7 @@
     supabaseAnonKey:"your-anon-key"
   };
 &lt;/script&gt;
-&lt;script src="https://YOUR-NETLIFY-URL.netlify.app/annotator.js" defer&gt;&lt;/script&gt;</code></pre>
+&lt;script src="https://design-annotator.netlify.app/annotator.js" defer&gt;&lt;/script&gt;</code></pre>
 
   <h3>2. That's it</h3>
   <p>
@@ -149,22 +159,25 @@
     brand-new Supabase project.
   </div>
 
-  <h2>Prototype scope (v0.1)</h2>
-  <p>This release covers steps 1–6 of the build spec:</p>
+  <h2>Features (v0.2)</h2>
   <ul>
     <li><span class="badge">✓</span> Password screen with admin login</li>
     <li><span class="badge">✓</span> Floating feedback icon</li>
     <li><span class="badge">✓</span> Annotation mode layout (header, shelf, scaled site)</li>
-    <li><span class="badge">✓</span> Supabase connection &amp; data persistence</li>
+    <li><span class="badge">✓</span> Supabase connection, data persistence &amp; real-time sync</li>
     <li><span class="badge">✓</span> Single-click comment creation with live pin</li>
     <li><span class="badge">✓</span> Comment modal (click a pin to view)</li>
+    <li><span class="badge">✓</span> Shelf comment feed with status filters (live / resolved / archived)</li>
+    <li><span class="badge">✓</span> Threaded replies</li>
+    <li><span class="badge">✓</span> Admin resolve / archive controls</li>
+    <li><span class="badge">✓</span> Pin clustering</li>
+    <li><span class="badge">✓</span> Cross-page comment navigation from the shelf</li>
   </ul>
-  <p>Steps 7–12 (shelf feed, replies, admin actions, drag-select, real-time, clustering) come next.</p>
 
 </main>
 
 <footer>
-  Annotator Tool &mdash; v0.1 prototype
+  Annotator Tool v0.2 &mdash; A project by <a href="https://johnerikjordan.com/">John-Erik Jordan</a> &mdash; <a href="https://github.com/johnerikjordan">GitHub</a>
 </footer>
 
 </body>

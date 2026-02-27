@@ -266,7 +266,14 @@
   function afterAuth() {
     loadAdmin();
     loadSeenIds();
-    initSupabase(function () { createFAB(); });
+    initSupabase(function () {
+      createFAB();
+      // Auto-enter annotation mode when returning from a cross-page comment navigation
+      if (sessionStorage.getItem('__ann_auto_enter')) {
+        sessionStorage.removeItem('__ann_auto_enter');
+        enterAnnotationMode();
+      }
+    });
   }
 
   // ═══════════════════════════════════════════════════════════════════════════
@@ -557,13 +564,20 @@
 
   function onShelfCardClick(comment) {
     closeInputCard();
+
+    // If comment belongs to a different page, navigate there and auto-open on arrival
+    if (comment.page_path !== window.location.pathname) {
+      sessionStorage.setItem('__ann_pending_comment', comment.id);
+      sessionStorage.setItem('__ann_auto_enter', '1');
+      window.location.href = comment.page_path;
+      return;
+    }
+
     var targetEl = null;
-    if (comment.page_path === window.location.pathname) {
-      if (comment.region_selectors && comment.region_selectors.length) {
-        // region comment — modal centers; highlight via union rect handled in showModal
-      } else if (comment.selector_path) {
-        try { targetEl = document.querySelector(comment.selector_path); } catch(e) {}
-      }
+    if (comment.region_selectors && comment.region_selectors.length) {
+      // region comment — modal centers; highlight via union rect handled in showModal
+    } else if (comment.selector_path) {
+      try { targetEl = document.querySelector(comment.selector_path); } catch(e) {}
     }
     showModal(comment, targetEl);
     if (targetEl) scrollToElement(targetEl);
@@ -871,6 +885,21 @@
               if (el) { pinData.push({ comment: c, targetEl: el }); createPinEl(c, el); }
             });
             clusterPins();
+
+            // Auto-open a comment modal if we navigated here from the shelf on another page
+            var pendingId = sessionStorage.getItem('__ann_pending_comment');
+            if (pendingId) {
+              sessionStorage.removeItem('__ann_pending_comment');
+              var pendingComment = allComments.filter(function (c) { return c.id === pendingId; })[0];
+              if (pendingComment) {
+                var pendingEl = null;
+                if (pendingComment.selector_path) {
+                  try { pendingEl = document.querySelector(pendingComment.selector_path); } catch(e) {}
+                }
+                showModal(pendingComment, pendingEl);
+                if (pendingEl) scrollToElement(pendingEl);
+              }
+            }
           });
       });
   }

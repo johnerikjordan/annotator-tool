@@ -2,6 +2,8 @@
 
 A lightweight JavaScript snippet that adds a password-protected client-feedback annotation layer to any Netlify-hosted site. Comments are stored in Supabase and persist across sessions.
 
+A project by [John-Erik Jordan](https://johnerikjordan.com/) — [GitHub](https://github.com/johnerikjordan)
+
 ---
 
 ## How it works
@@ -88,13 +90,16 @@ annotator-tool/
 
 ---
 
-## Prototype scope (v0.1 — steps 1–6)
+## Features (v0.2)
 
 - [x] Password screen (site + admin login)
 - [x] Floating feedback icon
 - [x] Annotation mode layout (header bar, shelf panel, scaled site)
-- [x] Supabase connection
+- [x] Supabase connection & real-time subscriptions
 - [x] Single-click comment creation → pin appears
-- [x] Comment modal (click pin to open)
-
-**Coming in v0.2 (steps 7–12):** shelf comment feed with filters, reply threads, admin resolve/archive, drag-to-select regions, real-time Supabase subscriptions, pin clustering.
+- [x] Comment modal (click pin to view)
+- [x] Shelf comment feed with status filters (live / resolved / archived)
+- [x] Threaded replies
+- [x] Admin resolve / archive controls
+- [x] Pin clustering
+- [x] Cross-page comment navigation from the shelf
